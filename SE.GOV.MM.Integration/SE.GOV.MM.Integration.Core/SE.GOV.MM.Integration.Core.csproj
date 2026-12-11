@@ -8,7 +8,8 @@
     <FileVersion>2.0.0.0</FileVersion>
     <Version>2.0.0</Version>
     <PackageProjectUrl>https://www.minameddelanden.se/</PackageProjectUrl>
-    <PackageIconUrl>https://raw.githubusercontent.com/linusalnervik/SE.GOV.MM.Integration/master/SE.GOV.MM.Integration/mm_logo_org_rgb.png</PackageIconUrl>
+    <PackageIcon>mm_logo_org_rgb.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <Copyright>MIT License</Copyright>
     <PackageTags>Mina Meddelanden, MM, Relay Service</PackageTags>
     <RepositoryUrl>https://github.com/linusalnervik/SE.GOV.MM.Integration</RepositoryUrl>
@@ -30,6 +31,8 @@ This project contains the core implementation.</Description>
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="..\mm_logo_org_rgb.png" Pack="true" PackagePath="" Visible="false" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="" Visible="false" />
     <None Include="..\SE.GOV.MM.Integration.Infrastructure\Licensing.txt">
       <Pack>True</Pack>
       <PackagePath></PackagePath>
