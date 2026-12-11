@@ -1,7 +1,6 @@
-﻿using EnumsNET;
+using EnumsNET;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.EventLog;
-using Microsoft.VisualStudio.TestPlatform.TestHost;
+using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
 using SE.GOV.MM.Integration.Infrastructure;
 using SE.GOV.MM.Integration.Infrastructure.Services;
@@ -35,7 +34,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
         {
             //Arrange
             var xmlDocument = new XmlDocument();
-            xmlDocument.Load(TestContext.CurrentContext.TestDirectory + @"\\TestSets\\SignedDeliveryWithSignature.xml");
+            xmlDocument.Load(TestData.FilePath("TestSets", "SignedDeliveryWithSignature.xml"));
 
             //Act
             var isValid = await messageService.IsValidSignature(xmlDocument);
@@ -47,14 +46,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
     
         private static ILogger SetupLogging()
         {
-            var logSettings = new EventLogSettings() { SourceName = "MM", LogName = "MM" };
-
-            var loggerFactory = LoggerFactory.Create(builder =>
-            {
-                builder
-                    .AddEventLog(logSettings);
-            });
-            return loggerFactory.CreateLogger<Program>();
+            return NullLoggerFactory.Instance.CreateLogger<MessageService>();
         }
     }
 }

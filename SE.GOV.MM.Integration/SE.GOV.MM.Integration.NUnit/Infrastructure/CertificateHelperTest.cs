@@ -1,7 +1,5 @@
-using Microsoft.AspNetCore.Authentication.Certificate;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.EventLog;
-using Microsoft.VisualStudio.TestPlatform.TestHost;
+using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
 using SE.GOV.MM.Integration.Infrastructure;
 using System;
@@ -13,7 +11,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
     [TestFixture]
     public class CertificateHelperTest
     {
-        public string certificateUrl { get;}= TestContext.CurrentContext.TestDirectory + "\\Certificates\\KommunA.p12";
+        public string certificateUrl { get;}= TestData.CertificatePath;
         public string certificatePassword { get; } = "4133250695929096";
         public string certificateCN { get; } = "Kommun A";
 
@@ -54,14 +52,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
 
         private static ILogger<CertificateHelper> SetupLogging()
         {
-            var logSettings = new EventLogSettings() { SourceName = "MM", LogName = "MM" };
-
-            var loggerFactory = LoggerFactory.Create(builder =>
-            {
-                builder
-                    .AddEventLog(logSettings);
-            });
-            return loggerFactory.CreateLogger<CertificateHelper>();
+            return NullLoggerFactory.Instance.CreateLogger<CertificateHelper>();
         }
     }
 }

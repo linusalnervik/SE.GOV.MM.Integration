@@ -1,5 +1,4 @@
-﻿using EnumsNET;
-using Microsoft.Extensions.DependencyInjection;
+using EnumsNET;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
@@ -23,7 +22,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
     public class MessageServiceTest
     {
         // User need to change to new certificate. This one is not supported anymore
-        public string certificateUrl { get; } = TestContext.CurrentContext.TestDirectory + "\\Certificates\\KommunA.p12";
+        public string certificateUrl { get; } = TestData.CertificatePath;
         public string certificatePassword { get; } = "4133250695929096";
         public string certificateCN { get; } = "Kommun A";
 
@@ -38,7 +37,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
             //Arrange
             var logger = new Logger<MessageService>(new NullLoggerFactory());
             var xmlDocument = new XmlDocument();
-            xmlDocument.Load(TestContext.CurrentContext.TestDirectory + @"\\TestSets\\SignedDeliveryWithoutSignature.xml");
+            xmlDocument.Load(TestData.FilePath("TestSets", "SignedDeliveryWithoutSignature.xml"));
             string defaultNamespace = DefaultNamespace.v3.AsString(EnumFormat.Description);
             var serializeHelper = new SerializeHelper(logger);
             var signedDelivery = serializeHelper.DeserializeXmlToSignedDeliveryV3(xmlDocument, defaultNamespace);
@@ -58,7 +57,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
             //Arrange
             var logger = new Logger<MessageService>(new NullLoggerFactory());
             var xmlDocument = new XmlDocument();
-            xmlDocument.Load(TestContext.CurrentContext.TestDirectory + @"\\TestSets\\SignedDeliveryWithoutSignature.xml");
+            xmlDocument.Load(TestData.FilePath("TestSets", "SignedDeliveryWithoutSignature.xml"));
             string defaultNamespace = DefaultNamespace.v3.AsString(EnumFormat.Description);
             var serializeHelper = new SerializeHelper(logger);
             var signedDelivery = serializeHelper.DeserializeXmlToSignedDeliveryV3(xmlDocument, defaultNamespace);
@@ -80,7 +79,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
             var log = new Logger<CertificateHelper>(new NullLoggerFactory());
 
             var xmlDocument = new XmlDocument();
-            xmlDocument.Load(TestContext.CurrentContext.TestDirectory + @"\\TestSets\\SignedDeliveryWithoutSignature.xml");
+            xmlDocument.Load(TestData.FilePath("TestSets", "SignedDeliveryWithoutSignature.xml"));
             string defaultNamespace = DefaultNamespace.v3.AsString(EnumFormat.Description);
             var serializeHelper = new SerializeHelper(logger);
             var signedDelivery = serializeHelper.DeserializeXmlToSignedDeliveryV3(xmlDocument, defaultNamespace);
@@ -102,7 +101,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
             //Arrange
             var logger = new Logger<MessageService>(new NullLoggerFactory());
             var xmlDocument = new XmlDocument();
-            xmlDocument.Load(TestContext.CurrentContext.TestDirectory + @"\\TestSets\\SignedDeliveryWithSignature.xml");
+            xmlDocument.Load(TestData.FilePath("TestSets", "SignedDeliveryWithSignature.xml"));
             string defaultNamespace = DefaultNamespace.v3.AsString(EnumFormat.Description);
             var serializeHelper = new SerializeHelper(logger);
             var signedDelivery = serializeHelper.DeserializeXmlToSignedDeliveryV3(xmlDocument, defaultNamespace);
@@ -122,7 +121,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
             //Arrange
             var logger = new Logger<MessageService>(new NullLoggerFactory());
             var xmlDocument = new XmlDocument();
-            xmlDocument.Load(TestContext.CurrentContext.TestDirectory + @"\\TestSets\\SignedDeliveryWithSignature.xml");
+            xmlDocument.Load(TestData.FilePath("TestSets", "SignedDeliveryWithSignature.xml"));
             string defaultNamespace = DefaultNamespace.v3.AsString(EnumFormat.Description);
             var serializeHelper = new SerializeHelper(logger);
             var signedDelivery = serializeHelper.DeserializeXmlToSignedDeliveryV3(xmlDocument, defaultNamespace);

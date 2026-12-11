@@ -1,7 +1,6 @@
-﻿using EnumsNET;
+using EnumsNET;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.EventLog;
-using Microsoft.VisualStudio.TestPlatform.TestHost;
+using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
 using SE.GOV.MM.Integration.Core.Interface;
 using SE.GOV.MM.Integration.Infrastructure;
@@ -41,7 +40,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
         {
             //Arrange
             var xmlDocument = new XmlDocument();
-            xmlDocument.Load(TestContext.CurrentContext.TestDirectory + @"\\TestSets\\SignedDeliveryWithSignature.xml");
+            xmlDocument.Load(TestData.FilePath("TestSets", "SignedDeliveryWithSignature.xml"));
             string defaultNamespace = DefaultNamespace.v3.AsString(EnumFormat.Description);
 
             //Act
@@ -58,7 +57,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
         {
             //Arrange
             var xmlDocument = new XmlDocument();
-            xmlDocument.Load(TestContext.CurrentContext.TestDirectory + @"\\TestSets\\SealedDeliveryWithSignature.xml");
+            xmlDocument.Load(TestData.FilePath("TestSets", "SealedDeliveryWithSignature.xml"));
             string defaultNamespace = DefaultNamespace.v3.AsString(EnumFormat.Description);
 
             //Act
@@ -141,14 +140,7 @@ namespace SE.GOV.MM.Integration.NUnit.Infrastructure
 
         private static ILogger SetupLogging()
         {
-            var logSettings = new EventLogSettings() { SourceName = "MM", LogName = "MM" };
-
-            var loggerFactory = LoggerFactory.Create(builder =>
-            {
-                builder
-                    .AddEventLog(logSettings);
-            });
-            return loggerFactory.CreateLogger<Program>();
+            return NullLoggerFactory.Instance.CreateLogger<SE.GOV.MM.Integration.Infrastructure.SerializeHelper>();
         }
         #endregion
     }
